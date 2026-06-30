@@ -1,20 +1,25 @@
 #!/usr/bin/env python3
 """
-btrfs-snapshot-cleaner (YAML 规则版)
+btrfs-crop-cleaner — Rule-based btrfs snapshot cleaner
+基于规则的 btrfs 快照清理工具
 
-扫描指定目录下的 btrfs 快照，对超过指定天数的快照：
-- 规则文件为 YAML 格式，每个规则组包含子卷名匹配和文件匹配规则
-- 先收集所有快照中的待删除项，一次性询问确认
-- 计算待删除文件/目录的总大小，以易读格式展示
-- 支持导出 CSV 格式的待删除列表，便于分析
-- 确认后统一将只读快照改为可读写并删除
-- 支持特殊 glob：以 "/" 结尾删除整个目录，以 "/**" 结尾清空目录内容
-- 所有 glob 规则（含特殊）均参与静态前缀剪枝
-- 扫描前额外确认，避免意外运行耗时遍历
-- 通过 --show-skipped / --show-pruned / --show-matched 控制输出详细程度
-- 标记文件跟踪：对每个已清理的快照写入 .btrfs_crop_done 标记文件，
-  记录已清理过的规则组。下次运行时只对新规则组进行扫描清理，
-  已清理过的规则组自动跳过。
+Scans btrfs snapshots and deletes old cache/temp files based on YAML rules.
+扫描 btrfs 快照，根据 YAML 规则清理旧缓存/临时文件。
+
+For each snapshot older than a given age:
+- 对超过指定天数的快照：
+  - Collects all matching items across snapshots, asks for confirmation once
+    先收集所有快照中的待删除项，一次性询问确认
+  - Calculates total size of items to be deleted
+    计算待删除文件/目录的总大小，以易读格式展示
+  - Supports exporting CSV list of items to delete
+    支持导出 CSV 格式的待删除列表，便于分析
+  - Converts readonly snapshots to read-write and deletes after confirmation
+    确认后统一将只读快照改为可读写并删除
+  - Special glob: trailing "/" deletes entire directory, "/**" clears contents
+    特殊 glob：以 "/" 结尾删除整个目录，以 "/**" 结尾清空目录内容
+  - Marker file tracks cleaned rules per snapshot, skips already-done rules
+    标记文件跟踪：对每个已清理的快照记录已清理过的规则，下次跳过
 """
 
 import os

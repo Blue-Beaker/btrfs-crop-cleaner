@@ -1,5 +1,24 @@
 # btrfs-crop-cleaner
 
+> ⚠️ **DISCLAIMER / 免责声明**
+>
+> This script is AI-generated (GitHub Copilot / DeepSeek).
+> The author assumes **NO responsibility** for any data loss, system damage,
+> or other consequences arising from its use.
+>
+> 本脚本由 AI (GitHub Copilot / DeepSeek) 生成。
+> 作者**不对**脚本产生的任何数据丢失、系统损坏或其他损失负责。
+>
+> **PLEASE READ BEFORE USE / 使用前请务必:**
+> 1. Always run with `--dry-run` first to preview what will be deleted
+>    先用 `--dry-run` 预览将要删除的内容
+> 2. Double-check all paths in your rule file for correctness
+>    仔细检查规则文件中的路径是否正确
+> 3. Ensure snapshots have independent backups or can be restored
+>    确认快照有独立备份，或 btrbk 等工具可恢复
+> 4. Understand what each rule does before executing
+>    理解每条规则的含义后再执行
+
 基于规则的 btrfs 快照清理工具。自动扫描快照目录，根据 YAML 规则文件匹配并删除快照中的旧缓存、临时文件等无用数据。
 
 ## 特性
