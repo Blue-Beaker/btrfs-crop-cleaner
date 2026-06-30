@@ -1,0 +1,45 @@
+# btrfs-crop-cleaner 示例规则
+# 每个规则组包含:
+#   subvol: 子卷名匹配模式 (glob)
+#   rules:  清理规则列表，路径相对于快照根目录
+#           支持 glob > pattern, regex > pattern, script > path
+
+# 匹配所有快照的通用规则
+- subvol: "*"
+  rules:
+    # 删除所有快照根目录下的 .Trash-* 目录
+    - glob > /.Trash-*/
+
+# 匹配特定快照的规则
+- subvol: "snap_root_*"
+  rules:
+    # 删除整个目录（以 / 结尾）
+    - glob > /var/cache/apt/archives/
+    - glob > /var/log/journal/
+    - glob > /tmp/*
+
+# 匹配 home 快照的规则
+- subvol: "snap_home_*"
+  rules:
+    # 删除文件（不以 / 结尾）
+    - glob > /home/user/Downloads/*.tmp
+    - glob > /home/user/Downloads/*.log
+
+    # 删除整个目录
+    - glob > /home/user/.cache/
+    - glob > /home/user/.npm/
+    - glob > /home/user/.cargo/registry/
+    - glob > /home/user/go/pkg/mod/
+
+    # 通配匹配
+    - glob > /home/user/**/__pycache__/
+    - glob > /home/user/**/node_modules/**
+
+    # 清空目录内容（保留目录本身）
+    - glob > /home/user/.local/share/Trash/**
+
+    # 使用正则表达式
+    - regex > .*\.tmp$
+
+    # 使用自定义脚本
+    - script > scripts/clean_old_logs.py

@@ -1,0 +1,17 @@
+# 标记数据库（自动生成，包含每个子卷已清理的规则）
+.btrfs_crop_marker.json
+
+# Python 缓存
+__pycache__/
+*.pyc
+*.pyo
+
+# 编辑器
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 系统
+.DS_Store
+Thumbs.db
